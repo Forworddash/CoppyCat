@@ -1,0 +1,37 @@
+# Maintainer: sam <samuel.baker@rack-a-tiers.com>
+pkgname=coppycat
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Copy, verify, organize and recover files from external drives"
+arch=('any')
+url="https://github.com/yourname/coppycat"
+license=('MIT')
+depends=('python' 'gtk4' 'python-gobject' 'util-linux')
+# ddrescue and testdisk are only needed for the Recover stage, which detects
+# them at runtime and tells the user what to install.
+optdepends=(
+  'ddrescue: image a failing drive'
+  'testdisk: carve files from an image with photorec'
+  'udisks2: mount volumes from the Drives page'
+)
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m unittest discover -s tests
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 packaging/coppycat.desktop \
+    "$pkgdir/usr/share/applications/coppycat.desktop"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

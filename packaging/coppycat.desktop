@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=CoppyCat
+GenericName=Drive Copy and Recovery
+Comment=Copy, verify, organize and recover files from external drives
+Exec=coppycat
+Icon=drive-removable-media
+Terminal=false
+Categories=System;Utility;Archiving;FileTools;
+Keywords=copy;backup;recover;rescue;drive;usb;photos;
+StartupNotify=true

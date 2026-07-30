@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coppycat"
+version = "0.1.0"
+description = "Copy, verify, organize and recover files from external drives"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+# The core engine is stdlib-only on purpose: it must keep working inside a
+# rescue shell where installing packages may not be an option. The GUI needs
+# PyGObject + GTK4, which on Arch come from the python-gobject and gtk4
+# packages rather than from pip.
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyGObject>=3.50"]
+
+[project.scripts]
+coppycat = "coppycat.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["coppycat*"]
